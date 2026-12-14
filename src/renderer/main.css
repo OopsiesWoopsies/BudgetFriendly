@@ -67,6 +67,11 @@ button:hover {
   display: none;
 }
 
+.no-transition *,
+.no-transition {
+  transition: none !important;
+}
+
 /* Custom classes */
 .custom-button {
   color: var(--primary-text-light1);
@@ -133,7 +138,7 @@ button:hover {
 /* Page transition */
 .page-transition {
   position: absolute;
-  top: -10vh;
+  top: 0;
   left: 0;
   z-index: 9999;
 
@@ -142,7 +147,7 @@ button:hover {
 
   background-color: black;
 
-  transition: top 1s ease-in-out;
+  transition: top 0.4s ease-in-out;
 }
 .page-transition.move {
   top: 100vh;
