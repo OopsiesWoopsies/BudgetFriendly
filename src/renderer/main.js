@@ -9,9 +9,6 @@ let expCategoriesSum = [];
 export function getCategoriesSum() {
   return expCategoriesSum;
 }
-export function setCategoriesSum(categoriesSum) {
-  expCategoriesSum = categoriesSum;
-}
 
 // Original Themes
 const ogThemes = {
@@ -47,6 +44,7 @@ const ogThemes = {
   }
 };
 
+// Updates export categories sum as well
 export function makePieChartAndLegend(categoriesSum) {
   const legend = document.querySelector('.legend');
   const pie = document.querySelector('.pie-chart');
@@ -56,6 +54,15 @@ export function makePieChartAndLegend(categoriesSum) {
     pie.style.background = 'black';
     return;
   }
+
+  expCategoriesSum = categoriesSum;
+  const newGrandTotal = expCategoriesSum[0].grandTotal;
+
+  for (let i = 1; i < expCategoriesSum.length; i++) {
+    expCategoriesSum[i].grandTotal = newGrandTotal;
+  }
+
+  expCategoriesSum.sort((a, b) => b.totalCategoryCost - a.totalCategoryCost);
 
   const colours = [
     'red',
@@ -171,19 +178,22 @@ function initRightClickCommands() {
     const summation = document.querySelector('.summation');
     const categoryId = row.querySelector('.category-cell').value;
     const cost = row.querySelector('.cost-cell').value;
-    let newGrandTotal = expCategoriesSum.length === 0 ? 0 : expCategoriesSum[0].grandTotal;
+    let newGrandTotal = expCategoriesSum[0].grandTotal;
 
-    for (const category of expCategoriesSum) {
+    for (let i = 0; i < expCategoriesSum.length; i++) {
+      const category = expCategoriesSum[i];
       if (category.categoryId === categoryId) {
         const newCategoryCost = Math.round(category.totalCategoryCost * 100 - cost * 100) / 100;
         newGrandTotal = Math.round(category.grandTotal * 100 - cost * 100) / 100;
         category.totalCategoryCost = newCategoryCost;
         expCategoriesSum[0].grandTotal = newGrandTotal;
+        if (category.totalCategoryCost == 0) {
+          expCategoriesSum[i] = expCategoriesSum[expCategoriesSum.length - 1];
+          expCategoriesSum.pop();
+        }
         break;
       }
     }
-    expCategoriesSum.sort((a, b) => b.totalCategoryCost - a.totalCategoryCost);
-    expCategoriesSum[0].grandTotal = newGrandTotal;
 
     makePieChartAndLegend(expCategoriesSum);
     summation.textContent = `$${Number(newGrandTotal).toFixed(2)}`;

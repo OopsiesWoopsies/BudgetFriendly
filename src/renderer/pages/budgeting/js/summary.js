@@ -1,4 +1,4 @@
-import { makePieChartAndLegend, setCategoriesSum } from '../../../main.js';
+import { makePieChartAndLegend } from '../../../main.js';
 
 const expendituresHeader = document.querySelector('.expenditures-header');
 const summation = document.querySelector('.summation');
@@ -10,7 +10,6 @@ const budgetSheetId = await window.data.getSheetId();
 async function getSumMakeVisuals(startDate, endDate) {
   pie.style.background = 'black';
   const categoriesSum = await window.db.getCategoriesSum(startDate, endDate, budgetSheetId);
-  setCategoriesSum(categoriesSum);
   makePieChartAndLegend(categoriesSum);
 }
 

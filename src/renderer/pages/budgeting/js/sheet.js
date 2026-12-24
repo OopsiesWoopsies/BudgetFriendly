@@ -109,7 +109,6 @@ function newRowListener(target) {
         budgetSheetId: budgetSheetId
       });
     }
-    categoriesSum.sort((a, b) => b.totalCategoryCost - a.totalCategoryCost);
     categoriesSum[0].grandTotal = newGrandTotal;
 
     summation.textContent = `$${((Number(summation.textContent.slice(1)) * 100 + newRowInfo.cost * 100) / 100).toFixed(2)}`;
@@ -155,7 +154,7 @@ function updateRowListener(target) {
 
       // Visually update the pie chart when the category changes
       const categoriesSum = getCategoriesSum();
-      let grandTotal = categoriesSum[0].grandTotal;
+      let newGrandTotal = categoriesSum[0].grandTotal;
       const intCost = cost * 100;
       let newChanged = false,
         oldChanged = false;
@@ -168,14 +167,14 @@ function updateRowListener(target) {
         if (!newChanged && category.categoryId === categoryId) {
           const newCategoryCost = Math.round(category.totalCategoryCost * 100 + intCost) / 100;
           category.totalCategoryCost = newCategoryCost;
-          category.grandTotal = grandTotal;
+          category.grandTotal = newGrandTotal;
           newChanged = true;
         }
         if (!oldChanged && category.categoryId === oldCategoryId) {
           const newCategoryCost = Math.round(category.totalCategoryCost * 100 - intCost) / 100;
           category.totalCategoryCost = newCategoryCost;
           oldChanged = true;
-          category.grandTotal = grandTotal;
+          category.grandTotal = newGrandTotal;
         }
         if (oldChanged && newChanged) break;
       }
@@ -187,12 +186,12 @@ function updateRowListener(target) {
           categoryId: categoryId,
           name: categoryId === null ? 'Uncategorized' : categoryName,
           totalCategoryCost: Number(cost),
-          grandTotal: grandTotal,
+          grandTotal: newGrandTotal,
           budgetSheetId: budgetSheetId
         });
       }
-      categoriesSum.sort((a, b) => b.totalCategoryCost - a.totalCategoryCost);
-      categoriesSum[0].grandTotal = grandTotal;
+
+      categoriesSum[0].grandTotal = newGrandTotal;
       makePieChartAndLegend(categoriesSum);
     } else if (target.classList.contains('cost-cell')) {
       cost = target.value;
@@ -231,8 +230,6 @@ function updateRowListener(target) {
           budgetSheetId: budgetSheetId
         });
       }
-
-      categoriesSum.sort((a, b) => b.totalCategoryCost - a.totalCategoryCost);
       categoriesSum[0].grandTotal = newGrandTotal;
 
       summation.textContent = `$${((Number(summation.textContent.slice(1)) * 100 + additionalCost) / 100).toFixed(2)}`;
