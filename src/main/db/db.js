@@ -2,7 +2,10 @@ import Database from 'better-sqlite3';
 import { app } from 'electron';
 import path from 'path';
 
-const dbPath = path.join(app.getPath('userData'), 'budgets.db');
+const isDev = !app.isPackaged && import.meta.env?.DEV;
+const dbName = isDev ? 'test-budgets.db' : 'budgets.db';
+
+const dbPath = path.join(app.getPath('userData'), dbName);
 const db = new Database(dbPath);
 
 db.pragma('foreign_keys = ON');
