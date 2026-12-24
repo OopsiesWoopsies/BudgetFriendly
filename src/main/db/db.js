@@ -39,12 +39,11 @@ db.prepare(
         id TEXT PRIMARY KEY,
         name TEXT,
         category_id TEXT,
-        cost INTEGER,
+        cost INTEGER NOT NULL CHECK (cost >= 0 AND cost <= 9007199254740991),
         date TEXT NOT NULL,
         budget_sheet_id TEXT NOT NULL,
         FOREIGN KEY (category_id) REFERENCES category(id) ON DELETE SET NULL,
-        FOREIGN KEY (budget_sheet_id) REFERENCES budget_sheets(id) ON DELETE CASCADE,
-        CHECK (cost >= 0)
+        FOREIGN KEY (budget_sheet_id) REFERENCES budget_sheets(id) ON DELETE CASCADE
     );
 `
 ).run();
