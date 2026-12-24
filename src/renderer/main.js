@@ -186,19 +186,19 @@ function initRightClickCommands() {
         const newCategoryCost = Math.round(category.totalCategoryCost * 100 - cost * 100) / 100;
         newGrandTotal = Math.round(category.grandTotal * 100 - cost * 100) / 100;
         category.totalCategoryCost = newCategoryCost;
-        expCategoriesSum[0].grandTotal = newGrandTotal;
         if (category.totalCategoryCost == 0) {
           expCategoriesSum[i] = expCategoriesSum[expCategoriesSum.length - 1];
           expCategoriesSum.pop();
         }
+        expCategoriesSum[0].grandTotal = newGrandTotal;
         break;
       }
     }
 
+    row.remove();
+
     makePieChartAndLegend(expCategoriesSum);
     summation.textContent = `$${Number(newGrandTotal).toFixed(2)}`;
-
-    row.remove();
   });
 
   window.rightClick.deleteSheet((_, id) => {
