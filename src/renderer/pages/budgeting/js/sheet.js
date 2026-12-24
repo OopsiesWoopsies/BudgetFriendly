@@ -251,6 +251,7 @@ function updateRowListener(target) {
 export function initTableListeners() {
   table.addEventListener('change', ({ target }) => {
     if (target.classList.contains('cost-cell')) {
+      if (target.value < 0) target.value = 0;
       target.value = Number(target.value).toFixed(2);
     }
     target.blur();
