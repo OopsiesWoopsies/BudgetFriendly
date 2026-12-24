@@ -252,6 +252,7 @@ export function initTableListeners() {
   table.addEventListener('change', ({ target }) => {
     if (target.classList.contains('cost-cell')) {
       if (target.value < 0) target.value = 0;
+      if (target.value > 100000000000) target.value = 99999999999;
       target.value = Number(target.value).toFixed(2);
     }
     target.blur();
