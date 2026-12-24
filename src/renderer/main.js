@@ -213,7 +213,7 @@ const primPick = document.getElementById('colourPickerPrimary');
 const secPick = document.getElementById('colourPickerSecondary');
 const terPick = document.getElementById('colourPickerTertiary');
 
-export async function setupTheme() {
+export async function setupTheme(startup = false) {
   const activeThemeId = localStorage.getItem('activeThemeId');
   let theme;
   if (activeThemeId == null) return;
@@ -236,6 +236,10 @@ export async function setupTheme() {
     primPick.value = theme.primaryHex;
     secPick.value = theme.secondaryHex;
     terPick.value = theme.tertiaryHex;
+  }
+
+  if (startup) {
+    document.body.classList.add('no-transition');
   }
 
   document.documentElement.style.setProperty(
@@ -276,6 +280,11 @@ export async function setupTheme() {
   determinePrimTextColour(primHsl.l);
   determineSecTextColour(secHsl.l);
   determineTerTextColour(terHsl.l);
+
+  if (startup) {
+    void document.body.offsetHeight; // Force acknowledge for browser to process styling
+    document.body.classList.remove('no-transition');
+  }
 }
 
 export function determineBackgroundTextColour(lightness) {
@@ -427,4 +436,4 @@ export function moveToPage(url) {
   );
 }
 
-setupTheme();
+setupTheme(true);
