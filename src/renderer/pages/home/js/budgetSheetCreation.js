@@ -4,7 +4,7 @@ import {
   updateNewCategoryInput,
   isAddingCategory
 } from '../../budgeting/js/settings.js';
-import { stagedChangesCleanup } from '../../budgeting/js/handleCategorySelection.js';
+import { stagedChangesCleanup } from '../../budgeting/js/handleStagedChanges.js';
 import { moveToPage } from '../../../main.js';
 
 const openModalButton = document.querySelector('.open-settings-button');

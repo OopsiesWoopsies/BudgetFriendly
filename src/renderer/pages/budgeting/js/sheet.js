@@ -1,4 +1,5 @@
-import { categoryDropdownModel, stagedChangesCleanup } from './handleCategorySelection.js';
+import { categoryDropdownModel } from './handleCategorySelection.js';
+import { stagedChangesCleanup } from './handleStagedChanges.js';
 import { stagedTableChanges, makePieChartAndLegend, getCategoriesSum } from '../../../main.js';
 
 const table = document.querySelector('.table');
