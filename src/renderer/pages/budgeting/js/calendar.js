@@ -1,6 +1,7 @@
 import { setAllRows, upsertRows } from './sheet.js';
 import { getSummation } from './summary.js';
 import { moveToPage } from '../../../main.js';
+import { resetNewRowInfo } from './sheet.js';
 
 const budgetSheetId = await window.data.getSheetId();
 
@@ -194,6 +195,8 @@ export function initCardListeners() {
         newName.value = '';
         newCategory.value = '';
         newCost.value = '';
+        resetNewRowInfo();
+
         if (--day < 1) {
           if (--month < 0) {
             year--;
@@ -211,6 +214,8 @@ export function initCardListeners() {
         newName.value = '';
         newCategory.value = '';
         newCost.value = '';
+        resetNewRowInfo();
+
         if (++day > daysInMonth) {
           if (++month > 11) {
             year++;
@@ -231,6 +236,8 @@ export function initCardListeners() {
         newName.value = '';
         newCategory.value = '';
         newCost.value = '';
+        resetNewRowInfo();
+
         budgetSheet.classList.add('display-none');
         daySelection.classList.remove('display-none');
         calendarHeaderTitle.textContent = `${monthName}, ${year}`;
