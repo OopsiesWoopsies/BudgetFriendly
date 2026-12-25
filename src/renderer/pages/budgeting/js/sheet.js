@@ -2,20 +2,25 @@ import { categoryDropdownModel } from './handleCategorySelection.js';
 import { stagedChangesCleanup } from './handleStagedChanges.js';
 import { stagedTableChanges, makePieChartAndLegend, getCategoriesSum } from '../../../main.js';
 
+const newRowInfo = {
+  id: crypto.randomUUID(),
+  name: '',
+  categoryId: '',
+  cost: ''
+};
+export function resetNewRowInfo(rowId = newRowInfo.id) {
+  newRowInfo.id = rowId;
+  newRowInfo.name = '';
+  newRowInfo.categoryId = '';
+  newRowInfo.cost = '';
+}
+
 const table = document.querySelector('.table');
 const filledTable = document.getElementById('filled-table');
 const newRow = document.querySelector('.new-row');
 const summation = document.querySelector('.summation');
 
 const budgetSheetId = await window.data.getSheetId();
-
-let rowId = crypto.randomUUID();
-let newRowInfo = {
-  id: rowId,
-  name: '',
-  categoryId: '',
-  cost: ''
-};
 
 // Creates a new row and copies the cells from the new cells
 function createRow(rowInfo) {
@@ -123,13 +128,8 @@ function newRowListener(target) {
 
     // Reset new row info and new row inputs
     newRow.querySelectorAll('.new').forEach((elem) => (elem.value = ''));
-    rowId = crypto.randomUUID();
-    newRowInfo = {
-      id: rowId,
-      name: '',
-      categoryId: '',
-      cost: ''
-    };
+    const rowId = crypto.randomUUID();
+    resetNewRowInfo(rowId);
   }
 }
 
