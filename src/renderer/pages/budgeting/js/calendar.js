@@ -267,6 +267,7 @@ export function initCardListeners() {
     // Day selected
     else if (!daySelection.classList.contains('display-none')) {
       const dayCell = event.target.closest('.day-cell');
+      if (!dayCell) return;
       const dayNumber = dayCell.querySelector('.day-number');
 
       if (!dayCell || dayNumber.textContent === '') return;
