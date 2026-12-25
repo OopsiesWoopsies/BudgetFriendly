@@ -265,6 +265,12 @@ export function initTableListeners() {
     if (target.classList.contains('category-cell')) oldCategoryId = target.value;
     if (target.classList.contains('cost-cell')) oldCost = target.value;
   });
+
+  table.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault();
+    }
+  });
 }
 
 // Gets all the entries for the current date and fills them in the table
