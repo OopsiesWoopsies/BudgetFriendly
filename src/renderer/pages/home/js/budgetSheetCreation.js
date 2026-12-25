@@ -28,7 +28,19 @@ export function initBudgetSheetCreationListeners() {
     }
   });
 
+  budgetAmount.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault();
+    }
+
+    if (e.key === 'Enter') {
+      budgetAmount.blur();
+    }
+  });
+
   budgetAmount.addEventListener('blur', () => {
+    if (budgetAmount.value < 0) budgetAmount.value = 0;
+    if (budgetAmount.value > 100000000000) budgetAmount.value = 99999999999;
     budgetAmount.value = Number(budgetAmount.value).toFixed(2);
   });
 
