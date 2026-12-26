@@ -50,12 +50,12 @@ export function makePieChartAndLegend(categoriesSum) {
   const pie = document.querySelector('.pie-chart');
   legend.innerHTML = '';
 
+  expCategoriesSum = categoriesSum;
   if (categoriesSum.length === 0) {
     pie.style.background = 'black';
     return;
   }
 
-  expCategoriesSum = categoriesSum;
   const newGrandTotal = expCategoriesSum[0].grandTotal;
 
   for (let i = 1; i < expCategoriesSum.length; i++) {
