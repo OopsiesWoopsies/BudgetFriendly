@@ -1,6 +1,6 @@
 {
   "name": "budgetfriendly",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "A simplified budgeting tracker",
   "main": "./out/main/index.js",
   "author": "https://github.com/OopsiesWoopsies",
